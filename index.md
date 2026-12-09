@@ -7,7 +7,8 @@ title: Home
 
 <div class="home-hero animate-in">
   <h1>Wagwan</h1>
-  <p class="home-intro">I'm a Software Engineer from Trinidad and Tobago, based in London. I enjoy building <a href="/projects">projects</a> that interest me, <a href="/writings">writing</a> on practical philosophy, and making short <a href="/films">films.</a></p>
+  <p class="home-intro">I'm a Product Engineer from Trinidad and Tobago, based in London. Here's my <a href="{{ '/assets/cv/marc-beepath-cv.pdf' | relative_url }}">CV</a>.</p>
+  <p class="home-intro">Aside from work, I enjoy building <a href="/projects">projects</a> that interest me, <a href="/writings">writing</a> on practical philosophy, and making short <a href="/films">films</a>.</p>
 </div>
 
 <figure class="home-photo image-frame animate-in" style="--delay: 80ms;">
