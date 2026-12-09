@@ -11,3 +11,4 @@
 @use "projects";
 @use "writings";
 @use "films";
+{% if site.site_theme == "clay" %}@use "clay";{% endif %}
