@@ -6,9 +6,9 @@ lang: "en"
 author: "Marc Beepath"
 youtube_channel_id: "UCKoxl9AEeGte0uLwQxunldQ"
 
-# Look of the whole site: "minimal" (default) or "clay" (matches the CV).
+# Look of the whole site: "minimal" or "clay" (matches the CV).
 # Not `theme`: Jekyll reserves that key for gem themes.
-site_theme: minimal
+site_theme: clay
 
 # Build settings
 markdown: kramdown
