@@ -6,6 +6,10 @@ lang: "en"
 author: "Marc Beepath"
 youtube_channel_id: "UCKoxl9AEeGte0uLwQxunldQ"
 
+# Look of the whole site: "minimal" or "clay" (matches the CV).
+# Not `theme`: Jekyll reserves that key for gem themes.
+site_theme: clay
+
 # Build settings
 markdown: kramdown
 exclude: ["README.md", "node_modules", "package.json", "package-lock.json"]

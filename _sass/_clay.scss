@@ -1,0 +1,90 @@
+/* Clay theme (site_theme: clay in _config.yml): the site re-skinned as the CV
+   (warm paper, near-black ink, one clay accent, Geist for prose, Geist Mono
+   for structure, all lowercase). Loaded after the minimal styles and only
+   overrides tokens and a few structural elements. */
+
+:root {
+  --font-primary: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  --font-mono: "Geist Mono", "SF Mono", Menlo, monospace;
+
+  --fg: 31 30 29;     /* #1f1e1d ink */
+  --bg: 250 249 245;  /* #faf9f5 paper */
+  --clay: 201 100 66; /* #c96442 accent */
+  --hairline: 227 224 216;
+
+  --color-accent: rgb(var(--clay));
+}
+
+/* Beats the per-page uppercase labels. */
+html,
+html * {
+  text-transform: lowercase !important;
+}
+
+::selection,
+::-moz-selection {
+  background-color: rgb(var(--clay) / 0.18);
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+/* Page titles as the CV header: "> title█" */
+:is(body, .home, .projects, .writings, .films, .contact) h1 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  &::before {
+    content: "> ";
+    color: rgb(var(--clay));
+  }
+
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.78em;
+    margin-left: 0.12em;
+    background: rgb(var(--clay));
+  }
+}
+
+/* Section labels as CV sections: "## label ————" */
+:is(.home, .contact, .films, .writings) :is(.section-label, .contact-label, .films-label, .writings-year) {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(var(--fg));
+
+  &::before {
+    content: "##";
+    color: rgb(var(--clay));
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgb(var(--hairline));
+  }
+}
+
+/* Small caps-style labels become muted mono. */
+:is(.home, body) :is(.latest-label, .post-nav-label) {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+
+/* Bullets as the CV's clay arrows. */
+li::marker {
+  content: "→  ";
+  color: rgb(var(--clay));
+  font-family: var(--font-mono);
+}
