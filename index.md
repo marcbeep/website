@@ -93,7 +93,7 @@ title: Home
 <div class="timeline">
   <div class="timeline-row animate-in" style="--delay: 400ms;">
     <span class="timeline-date">2025</span>
-    <p class="timeline-content">Platform Engineer at <a href="https://liveflow.com">LiveFlow</a></p>
+    <p class="timeline-content">Product Engineer at <a href="https://liveflow.com">LiveFlow</a></p>
   </div>
   <div class="timeline-row animate-in" style="--delay: 440ms;">
     <span class="timeline-date">2024</span>
@@ -124,54 +124,24 @@ title: Home
 <h2 class="section-label animate-in" style="--delay: 680ms;">Folks I've worked with</h2>
 <div class="recs animate-in" style="--delay: 720ms;">
   <div class="recs-track" id="recs-track">
+    {% for rec in site.data.recommendations %}
     <div class="recs-slide">
       <div class="rec-card">
         <div class="rec-head">
           <div class="rec-person">
-            <img class="rec-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Oliver%20Hall" alt="">
+            <img class="rec-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed={{ rec.name | uri_escape }}" alt="">
             <div>
-              <p class="rec-name">Oliver Hall</p>
-              <p class="rec-role">Managing Director &middot; Ultamation Ltd.</p>
+              <p class="rec-name">{{ rec.name }}</p>
+              <p class="rec-role">{{ rec.role }} &middot; {{ rec.company }}</p>
             </div>
           </div>
-          <a href="https://www.linkedin.com/in/oliverhall/" target="_blank" rel="noopener noreferrer" class="rec-linkedin" aria-label="Oliver Hall on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          <a href="{{ rec.linkedin }}" target="_blank" rel="noopener noreferrer" class="rec-linkedin" aria-label="{{ rec.name }} on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         </div>
-        <p class="rec-quote"><span class="rec-quote-mark">&ldquo;</span>Marc demonstrated a keen ability to understand complex problems, develop technical strategies to address those challenges, and also align those strategies with the business needs. On top of that, he's also an incredibly personable guy which, on the one hand makes him a pleasure to work with, but on the other means he's a great communicator, able to share his technical knowledge and approach with the broader team.</p>
-        <p class="rec-date">Jul 2025</p>
+        <p class="rec-quote"><span class="rec-quote-mark">&ldquo;</span>{{ rec.quote }}</p>
+        <p class="rec-date">{{ rec.date | date: "%b %Y" }}</p>
       </div>
     </div>
-    <div class="recs-slide">
-      <div class="rec-card">
-        <div class="rec-head">
-          <div class="rec-person">
-            <img class="rec-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Jane%20Colesby" alt="">
-            <div>
-              <p class="rec-name">Jane Colesby</p>
-              <p class="rec-role">Career Studio Lead &middot; University of Liverpool</p>
-            </div>
-          </div>
-          <a href="https://www.linkedin.com/in/janecolesby/" target="_blank" rel="noopener noreferrer" class="rec-linkedin" aria-label="Jane Colesby on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-        </div>
-        <p class="rec-quote"><span class="rec-quote-mark">&ldquo;</span>His communication skills are excellent &mdash; he worked with students from so many different academic and cultural backgrounds and treated them all with empathy and respect. Marc is an excellent team player, willing to support his colleagues with sharing information and advice on his approaches. The wider team always expressed how impressed they were with Marc's contribution to their events, in public speaking and networking skills.</p>
-        <p class="rec-date">Jul 2024</p>
-      </div>
-    </div>
-    <div class="recs-slide">
-      <div class="rec-card">
-        <div class="rec-head">
-          <div class="rec-person">
-            <img class="rec-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Alistair%20Duncan" alt="">
-            <div>
-              <p class="rec-name">Alistair Duncan</p>
-              <p class="rec-role">Lead Software Engineer &middot; KrakenFlex</p>
-            </div>
-          </div>
-          <a href="https://www.linkedin.com/in/adunweb/" target="_blank" rel="noopener noreferrer" class="rec-linkedin" aria-label="Alistair Duncan on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-        </div>
-        <p class="rec-quote"><span class="rec-quote-mark">&ldquo;</span>Marc requires little direction to deliver front-end tasks. He breaks down requirements systematically, asks thoughtful questions and meets deadlines ahead of schedule. I was consistently impressed with Marc's solutions during code reviews and pairing sessions. In addition to his strong technical skills, Marc is simply a pleasure to work with. He has an outgoing, friendly personality and a great sense of humour that made him well-liked across the team.</p>
-        <p class="rec-date">Aug 2023</p>
-      </div>
-    </div>
+    {% endfor %}
   </div>
 
   <div class="recs-controls">

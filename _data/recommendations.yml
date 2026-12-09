@@ -1,0 +1,30 @@
+# Quotes are verbatim excerpts: mark cuts with …, grammar fixes in [brackets].
+- name: Ahmad Hammad
+  role: Head of Platform Engineering
+  company: LiveFlow
+  linkedin: https://www.linkedin.com/in/ahmadhammad/
+  date: 2026-11-27
+  quote: >-
+    He took on complex greenfield internal applications and treated the people who used them as his customers.
+    … That user focus, together with his clear communication, would make him just as strong [as] a product or customer-facing engineer.
+
+- name: Oliver Hall
+  role: Managing Director
+  company: Ultamation Ltd.
+  linkedin: https://www.linkedin.com/in/oliverhall/
+  date: 2025-07-28
+  quote: >-
+    Marc demonstrated a keen ability to understand complex problems, develop technical strategies to address those challenges,
+    and also align those strategies with the business needs. On top of that, he's also an incredibly personable guy which,
+    on the one hand makes him a pleasure to work with, but on the other means he's a great communicator,
+    able to share his technical knowledge and approach with the broader team.
+
+- name: Alistair Duncan
+  role: Lead Software Engineer
+  company: KrakenFlex
+  linkedin: https://www.linkedin.com/in/adunweb/
+  date: 2023-08-25
+  quote: >-
+    During the design phase Marc participated in design sprints to ideate solutions and helped create prototypes in Figma
+    to capture the user flow. … I would like Marc to moonlight as my personal presenter - I'd happily put him onstage
+    to deliver any talk I don't want to give!
