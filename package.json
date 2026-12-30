@@ -1,8 +1,12 @@
 {
   "scripts": {
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git config core.hooksPath .githooks",
+    "diagrams": "node scripts/render-diagrams.mjs"
   },
   "dependencies": {
     "prettier": "^3.0.1"
+  },
+  "devDependencies": {
+    "mermaid": "13.0.0"
   }
 }

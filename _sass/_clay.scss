@@ -13,12 +13,20 @@
   --hairline: 227 224 216;
 
   --color-accent: rgb(var(--clay));
+  /* Lightened so it reads on the ink code panel. */
+  --code-keyword: color-mix(in srgb, rgb(var(--clay)) 75%, rgb(var(--bg)));
 }
 
 /* Beats the per-page uppercase labels. */
 html,
 html * {
   text-transform: lowercase !important;
+}
+
+/* Except code, which stays exactly as written. */
+html :is(pre, code),
+html :is(pre, code) * {
+  text-transform: none !important;
 }
 
 ::selection,

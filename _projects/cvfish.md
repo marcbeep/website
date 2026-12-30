@@ -6,7 +6,7 @@ title: "CVFish"
 description: "Helps students get their first jobs."
 date: 2024-07-19
 emoji: "🎣"
-tech_stack: ["React", "Node.js", "MongoDB", "NLP"]
+tech_stack: ["React", "Node.js", "NLP"]
 ---
 
 <div class="video-container">

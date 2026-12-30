@@ -1,0 +1,12 @@
+flowchart TB
+  accTitle: Gutventures high-level design
+  accDescr: The phone and the API run the same game engine. The phone sends its moves, and the API replays them and saves the score in Postgres.
+  phone("Phone<br/>plays the run")
+  engine("Game engine<br/>shared code")
+  api("API<br/>replays the run")
+  db[("Postgres<br/>runs, players")]
+  phone -->|moves| api
+  api -->|seed, score, rank| phone
+  engine -.-> phone
+  engine -.-> api
+  api <--> db
