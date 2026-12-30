@@ -7,7 +7,7 @@ description: "Helps you discover nearby, off the beaten path adventures."
 visit: null
 date: 2023-05-10
 emoji: "🗺️"
-tech_stack: ["Next.js", "shadcn/ui", "Google Maps API", "Node.js", "MongoDB"]
+tech_stack: ["Next.js", "MongoDB", "Google Maps API"]
 external_links:
   - label: "Press Coverage"
     url: "https://news.liverpool.ac.uk/2023/05/10/enterprising-students-win-design-your-future-awards/"

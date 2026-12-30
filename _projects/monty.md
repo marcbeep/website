@@ -9,7 +9,7 @@ external_links:
     url: "https://github.com/marcbeep/monty"
 date: 2025-09-01
 emoji: "🐍"
-tech_stack: ["React", "Python", "Flask", "Yahoo Finance API"]
+tech_stack: ["Next.js", "Python", "FastAPI"]
 ---
 
 <figure>
