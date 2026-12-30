@@ -386,6 +386,78 @@ hr {
   }
 }
 
+.diagram {
+  margin: 2rem 0;
+
+  svg {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .edgeLabel rect {
+    stroke: none;
+  }
+}
+
+/* Code blocks: an ink panel, so code stands apart from prose. Long lines scroll, never wrap. */
+.project-content pre,
+.writing-content pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  white-space: pre;
+  background: rgb(var(--fg));
+  color: rgb(var(--bg));
+  border-radius: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+
+  code {
+    font: inherit;
+  }
+}
+
+/* Sits on the block, not the scrolling pre, so it stays put when long lines scroll. */
+div.highlight {
+  position: relative;
+}
+
+.copy-code {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: rgb(var(--fg));
+  color: rgb(var(--bg) / 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: rgb(var(--bg));
+  }
+
+  &:focus-visible {
+    outline: 1px solid rgb(var(--bg) / 0.6);
+  }
+}
+
+/* Rouge tokens. Monochrome here; the theme can tint keywords with --code-keyword. */
+.highlight {
+  .c, .c1, .cm, .cs, .cp { color: rgb(var(--bg) / 0.5); }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .nb, .ow { color: var(--code-keyword, inherit); font-weight: 600; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss,
+  .m, .mi, .mf, .mh, .mo, .il { color: rgb(var(--bg) / 0.8); }
+  .err { color: inherit; background: none; }
+}
+
 .image-caption,
 .project-content figure > figcaption,
 .writing-content figure > figcaption,
@@ -606,6 +678,13 @@ hr {
 ::-moz-selection {
   background-color: var(--color-highlight-light);
   color: var(--color-dark);
+}
+
+/* Code sits on ink, where the page's selection would turn the text black on black. */
+pre::selection,
+pre *::selection {
+  background-color: rgb(var(--bg) / 0.25);
+  color: currentColor;
 }
 
 /* Video Embed Styles */
