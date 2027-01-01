@@ -419,6 +419,20 @@ hr {
   }
 }
 
+/* Inline code: a light accent chip. The text is darkened so small type stays readable. */
+.project-content :not(pre) > code,
+.writing-content :not(pre) > code {
+  padding: 0.125em 0.375em;
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: color-mix(in srgb, var(--color-accent) 75%, rgb(var(--fg)));
+  border-radius: 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Sits on the block, not the scrolling pre, so it stays put when long lines scroll. */
 div.highlight {
   position: relative;

@@ -1,12 +1,16 @@
-flowchart TB
-  accTitle: Gutventures high-level design
-  accDescr: The phone and the API run the same game engine. The phone sends its moves, and the API replays them and saves the score in Postgres.
-  phone("Phone<br/>plays the run")
-  engine("Game engine<br/>shared code")
-  api("API<br/>replays the run")
-  db[("Postgres<br/>runs, players")]
-  phone -->|moves| api
-  api -->|seed, score, rank| phone
-  engine -.-> phone
-  engine -.-> api
-  api <--> db
+sequenceDiagram
+  accTitle: How a Gutventures run is scored
+  accDescr: The phone asks for a run and gets a seed. It tells the API when play begins, then sends its moves. The API replays them, saves the score in Postgres and returns the score and rank.
+  participant P as Phone
+  participant A as API
+  participant D as Postgres
+  P->>A: new run
+  A->>D: save seed
+  A-->>P: run id, seed
+  P->>A: begin
+  A->>D: start the clock
+  Note over P: play, record moves
+  P->>A: finish (moves)
+  Note over A: replay the run
+  A->>D: save score, moves, flag
+  A-->>P: score, rank
