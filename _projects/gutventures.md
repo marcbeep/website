@@ -57,9 +57,16 @@ And if you die on a decent run, you can share the game for a second life (my att
 </figure>
 <br>
 
-## Never trust the phone
+## What it had to do
 
-A leaderboard is only fun if the scores are real.
+* **Feel instant.** 60 frames a second, and no waiting when you tap play.
+* **Need no sign-up.** You're a random ID in a signed cookie. Clear your cookies and you're a new player.
+* **Never trust a score from the phone.** A leaderboard is only fun if the scores are real.
+
+I left out accounts, extra levels and a native app. None of them would make a shared link more fun to open.
+
+## How it works
+
 If the phone just told my server "I got 9,000 points", anybody could send that.
 Signing the score doesn't help either, because the signing key would have to ship to the phone too.
 
@@ -70,24 +77,41 @@ So the phone never sends a score. It sends the moves:
 ```
 
 That says: go left at tick 12, let go at 30, go right at 41.
+The server replays them with the same game code and works out the score itself.
 
 <div class="diagram">{% include diagrams/gutventures.svg %}</div>
 
-The server runs the same game code as the phone.
-It gives each run a random number, called a seed, and the whole gut is built from it.
-Same seed, same moves, same score.
+There are only two tables:
 
-The catch is that Safari and my server have to agree on every single calculation.
-Even `Math.sin` can differ slightly between the two, so the game only uses basic maths.
+* `runs`: the player, seed, start and finish times, moves, score and a flag if it looks dodgy.
+* `players`: the country and chosen name.
+
+It all runs as one server and one Postgres database.
+
+## Same moves, same score
+
+Each run gets a random number, called a seed, and the whole gut is built from it.
+Same seed, same moves, same score. But only if Safari and my server agree on every single calculation.
+
+* **Time is counted in ticks, not seconds.** The game moves 60 ticks a second, however fast your screen refreshes.
+* **Randomness comes from the seed.** The game uses a tiny generator called mulberry32 instead of `Math.random`, which you can't seed.
+* **Only basic maths.** Even `Math.sin` can differ slightly between browsers. A test fails if anybody uses it in the game code.
+
+Replaying is cheap. A full ten-minute run is 33 KB of moves and takes about 5 ms on my laptop.
 
 This has a cost.
 If I change any number in the game, even the speed, old runs no longer replay to the same score.
+Next time, I'd save a game version with every run.
 
-I thought that was cheating sorted.
+## Random, but never impossible
+
+A random gut can easily build a gap you can't reach.
+So each gap is placed using only half the distance a player could physically move.
+
+One test builds the start of 200 different guts and checks that every gap can be reached.
+I couldn't play 200 guts after every change.
 
 ## Then the cheaters came
-
-It was not sorted.
 
 Nobody could fake a score, but they could get a bot to play for them.
 Two days in, somebody did exactly that from their browser console.
@@ -101,13 +125,25 @@ The difference was in the thumbs.
 People take about a third of a second to switch from left to right.
 Bots do it almost instantly.
 
+| Signal | Most by a person | Flagged above |
+|---|---|---|
+| Holds under 50 ms | 2% | 15% |
+| Switching sides with no gap | 12% | 25% |
+| Switching sides in 1–3 ticks | 27% | 40% |
+
 An hour and a half after the first attempt, the proper fix was live.
-Suspicious runs disappear from the leaderboard for everyone except the person who played them.
 
 I'd rather miss a bot than accuse a person.
-So short runs don't get judged at all, because two excited thumbs can look a lot like a bot.
+So runs with fewer than 60 switches don't get judged on their thumbs, because two excited thumbs can look a lot like a bot.
+
+Suspicious runs disappear from the leaderboard for everyone except the person who played them.
+A cheater doesn't learn what gave them away.
+The downside is that a real player caught by mistake doesn't find out either, so I keep the moves and can clear a run by hand.
 
 It's not perfect. 14 bot runs is a tiny sample.
+The phone also gets the seed before you tap play, so a cheater can work out a perfect run in advance.
+Sending it later would only slow them down, and everybody else would have to wait.
+
 A clever enough bot could still get through.
 But at that point, you've put more effort into my poo game than I have.
 
@@ -118,34 +154,36 @@ But at that point, you've put more effort into my poo game than I have.
 </figure>
 <br>
 
-## Naming your poo
+## When things go wrong
 
-Everyone gets a made-up name, like GroovyKefir42. You can also pick your own.
+* **The same run gets sent twice.** The score only saves if the run is still unfinished, so one wins and the other is refused.
+* **Two people want the same name.** The database only allows one, whatever the capitals.
+* **The name checker is down.** Names go through simple rules, then the database, then Jev, an AI model from TypeSafe. If Jev doesn't answer, the name isn't saved. I'd rather block a good name than show a bad one.
+* **My server is down.** You can still play. Your score just isn't saved.
 
-A list of banned words catches the obvious names, but not the creative ones.
-So each name goes through three checks, cheapest first:
+## What breaks first
 
-1. **Simple rules.** No pretending to be an admin, and no phone numbers.
-2. **The database.** Is the name already taken?
-3. **Jev, an AI model from TypeSafe.** It scores the name on six yes/no questions, like "is this hateful?" and "is this a swear word in disguise?"
+The leaderboard.
+It gets worked out from scratch every time somebody opens the game, finishes a run or checks the board.
+I timed one ranking on my laptop, using made-up runs:
 
-I tested it on 68 names I'd labelled myself.
+| Runs | Time |
+|---|---|
+| 10,000 | 9 ms |
+| 100,000 | 91 ms |
+| 1,000,000 | 1 second |
 
-The tricky bit is that toilet humour is allowed. It's a poo game.
-But when I told Jev that "bum" was fine, it let "bumlicker" through.
-So "bum" came off the list.
+The fix is to store each player's best score, so I'd rank players instead of every run they've ever played.
+But that's a second copy of the truth to keep right, especially when I clear a flagged run.
+I had 340 players, so I kept it boring.
 
 ## Lessons Learned
 
-**Plan first, then let the AI build.** I wrote down what the game should do, split it into small pieces and had an agent build them one at a time.
+**Plan first, then let the AI build.** I wrote down what the game should do, split it into small pieces and had an agent build them one at a time. The tests checked its work.
 
-**Let the tests check the AI's work.** One test builds the start of 200 different guts and checks that every gap can be reached. I couldn't play 200 guts after every change.
+**Look at the data before you ban anyone.** My first guess caught the wrong person.
 
 **Some things you have to feel.** I tuned the difficulty by hand, on my phone, dying over and over again.
-
-**Keep it boring.** It's one server and one database.
-The leaderboard gets worked out from scratch every time somebody opens it.
-That wouldn't survive a million players, but I had 340.
 
 If you want to have a go, it's at [gut.marc.tt](https://gut.marc.tt).
 Please don't cheat.

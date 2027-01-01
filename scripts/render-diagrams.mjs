@@ -19,6 +19,10 @@ mermaid.initialize({
     primaryTextColor: INK,
     lineColor: CLAY,
     edgeLabelBackground: PAPER,
+    noteBkgColor: PAPER,
+    noteBorderColor: CLAY,
+    noteTextColor: INK,
+    signalColor: CLAY,
   },
 });
 
